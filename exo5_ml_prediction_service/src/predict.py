@@ -20,7 +20,7 @@ def predict_price(trip, model_path=MODEL_PATH):
     Returns
     -------
 
-    
+
     """
     validate_input(trip)
     model = joblib.load(model_path)

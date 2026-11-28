@@ -51,7 +51,7 @@ def load_data(path):
     Returns
     -------
 
-    
+
     """
     return pd.read_parquet(
         path, columns=TRAIN_COLUMNS, storage_options=STORAGE_OPTIONS
@@ -69,7 +69,7 @@ def validate_dataframe(df):
     Returns
     -------
 
-    
+
     """
     if df.empty:
         raise ValueError("Le jeu de données est vide.")
@@ -93,7 +93,7 @@ def validate_input(trip):
     Returns
     -------
 
-    
+
     """
     missing = [k for k in INPUT_KEYS if k not in trip]
     if missing:
@@ -121,7 +121,7 @@ def add_time_features(df, datetime_col):
     Returns
     -------
 
-    
+
     """
     out = df.copy()
     stamps = pd.to_datetime(out[datetime_col])
@@ -141,7 +141,7 @@ def prepare_training_frame(df):
     Returns
     -------
 
-    
+
     """
     validate_dataframe(df)
     df = df.dropna(subset=TRAIN_COLUMNS)
