@@ -1,32 +1,24 @@
-ThisBuild / version := "0.1.0-SNAPSHOT"
-
-ThisBuild / scalaVersion := "2.13.18"
+ThisBuild / scalaVersion := "2.12.18"
+ThisBuild / version      := "0.1.0"
 
 lazy val root = (project in file("."))
   .settings(
-    name := "ex01_data_retrieval",
-    // JVM séparée pour pouvoir passer les options Java à Spark
-    run / fork := true,
-    run / javaOptions ++= Seq(
-      "-XX:+IgnoreUnrecognizedVMOptions",
-      "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-      "--add-opens=java.base/java.io=ALL-UNNAMED",
-      "--add-opens=java.base/java.net=ALL-UNNAMED",
-      "--add-opens=java.base/java.nio=ALL-UNNAMED",
-      "--add-opens=java.base/java.util=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
-      "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED",
-      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
-      "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
-      "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
-    )
+    name := "spark_data_integration_exercice2",
+    libraryDependencies ++= Seq(
+      "org.apache.spark"  %% "spark-sql"           % "3.5.1" % "provided",
+      "org.apache.hadoop"  % "hadoop-aws"          % "3.3.4",
+      "com.amazonaws"      % "aws-java-sdk-bundle" % "1.12.262",
+      "org.postgresql"     % "postgresql"          % "42.7.3",
+      "org.scalatest"     %% "scalatest"           % "3.2.18" % Test
+    ),
+    // Nécessaire avec Java 17 pour Spark (équivalent de l'option VM d'IntelliJ)
+    run / fork  := true,
+    Test / fork := true,
+    javaOptions += "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
+    // Permet `sbt run` malgré le scope "provided" de Spark
+    Compile / run := Defaults.runTask(
+      Compile / fullClasspath,
+      Compile / run / mainClass,
+      Compile / run / runner
+    ).evaluated
   )
-
-libraryDependencies += "org.apache.spark" %% "spark-core" % "4.2.0"
-libraryDependencies += "org.apache.spark" %% "spark-sql" % "4.2.0"
-libraryDependencies += "org.apache.spark" %% "spark-hadoop-cloud" % "4.2.0"
